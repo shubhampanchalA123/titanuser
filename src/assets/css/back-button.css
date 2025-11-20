@@ -1,0 +1,30 @@
+.relative-heading {
+  position: relative;
+  width: 100%;
+}
+
+.back-arrow-btn {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+  padding: 5px 8px;
+  z-index: 10;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.back-arrow-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #000;
+}
+
+.back-arrow-btn::before {
+  content: '← ';
+  font-size: 18px;
+}

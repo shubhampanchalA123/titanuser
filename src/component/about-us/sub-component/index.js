@@ -1,0 +1,6 @@
+export { default as AboutUsBannerSection } from "./AboutBannerSection"
+export { default as OurStorySection } from "./OurStory"
+export { default as OurCoreSection } from "./OurCoreSection"
+export { default as HowItWork } from "./HowItWorks"
+export { default as TeamMeetingSection } from "./TeamMeetingsection"
+export { default as JoinUsSection } from "./JoinUsSection"
