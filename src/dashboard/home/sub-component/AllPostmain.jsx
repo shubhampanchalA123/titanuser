@@ -29,7 +29,7 @@ const tabs = [
   { title: "Trending", content: <Trending /> },
   ...(userRole === "EXPERT"
     ? [
-        // { title: "Expert Feed", content: <ExpertFeed /> }
+        { title: "Expert Feed", content: <ExpertFeed /> }
     ]
     : []),
 ];

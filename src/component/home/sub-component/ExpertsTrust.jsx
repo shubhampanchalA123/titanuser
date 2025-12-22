@@ -1,11 +1,4 @@
-import React, { useState } from "react";
-import {
-  Experts1,
-  Experts2,
-  Experts3,
-  Experts4,
-  Experts5,
-} from "../../../assets/images";
+import React, { useState, useEffect } from "react";
 import {
   SvgDegreeLongArrowIcon,
   SvgPasueIcon,
@@ -15,8 +8,30 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Link } from "react-router-dom";
+
+// Redux
+import { useDispatch, useSelector } from "react-redux";
+import { fetchExperts } from "../../../Redux-store/Slices/ExpertHighlightSlice"; 
+
 const ExpertsTrust = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const dispatch = useDispatch();
+  const { experts } = useSelector((state) => state.expertHighlight);
+const IMAGE_BASE_URL = import.meta.env.VITE_IMAGEURL;
+
+ useEffect(() => {
+  dispatch(
+    fetchExperts({
+      page: 1,
+      limit: 10,
+      searchText: "",
+    })
+  );
+}, [dispatch]);
+
+
+  console.log("expoert",experts)
 
   const settings = {
     dots: false,
@@ -42,36 +57,15 @@ const ExpertsTrust = () => {
     ],
   };
 
-  const experts = [
-    {
-      id: 1,
-      name: "Albert Flores",
-      role: "Founder of GearUp",
-      image: Experts1,
-    },
-    { id: 2, name: "Jenny Wilson", role: "CEO of TechCorp", image: Experts2 },
-    {
-      id: 3,
-      name: "Cameron Williamson",
-      role: "Marketing Head",
-      image: Experts3,
-    },
-    { id: 4, name: "Dianne Russell", role: "Design Expert", image: Experts4 },
-    {
-      id: 5,
-      name: "Kristin Watson",
-      role: "Business Analyst",
-      image: Experts5,
-    },
-  ];
   return (
     <section className="experts-section">
       <div className="top-heading mb-50">
         <h5>Experts You Trust</h5>
         <h3>Meet the Experts Behind Innovation</h3>
       </div>
+
       <Slider {...settings} className="expert-slider">
-        {experts.map((expert, index) => {
+        {experts?.map((exp, index) => {
           let className = "expert-card";
           if (index === currentSlide) {
             className += " center-image";
@@ -79,16 +73,20 @@ const ExpertsTrust = () => {
             className += " onther-image";
           }
 
+          const fullName = `${exp.user.firstName} ${exp.user.lastName}`;
+
           return (
-            <div key={expert.id} className={className}>
+            <div key={exp.id} className={className}>
               <div className="expert-image">
-                <img src={expert.image} alt="" />
+                <img src={IMAGE_BASE_URL+exp.user.profileImage} alt={fullName} />
               </div>
+
               <div className="experts-content">
                 <div className="expert-descp">
-                  <h5>{expert.name}</h5>
-                  <p>{expert.role}</p>
+                  <h5>{fullName}</h5>
+                  <p>{exp.expertTitle}</p>
                 </div>
+
                 <div className="expert-playicon">
                   <span>
                     <SvgPlayIcon />
@@ -100,8 +98,9 @@ const ExpertsTrust = () => {
           );
         })}
       </Slider>
+
       <div className="featured-viewsbtn">
-        <Link to="/blog">
+        <Link to="/expert">
           View All
           <span>
             <SvgDegreeLongArrowIcon />

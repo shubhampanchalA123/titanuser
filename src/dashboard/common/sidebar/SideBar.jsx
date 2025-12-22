@@ -58,6 +58,15 @@ const SideBar = () => {
 
   // Toggle personal information popup
   const handlePersonalInformationPopupToggle = () => {
+
+  // 🔥 Step 1: Token check
+  if (!UsreToken) {
+    toast.error("Please register first!");
+    window.location.href = "/login";
+    return;
+  }
+
+
     const isDocOrCertAvailable =
       (profile?.documents?.length > 0 || profile?.certificates?.length > 0);
 

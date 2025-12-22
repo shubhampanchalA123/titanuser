@@ -65,7 +65,7 @@ const MyFeed = () => {
       (entries) => {
         if (entries[0].isIntersecting && posts.length < totalPosts && !loading) {
           const nextPage = page + 1;
-          dispatch(fetchMyFeedPosts({ page: nextPage, limit: 20, searchText: "" })).then(() =>
+          dispatch(fetchMyFeedPosts({ page: nextPage, limit: 20, searchText, domainId })).then(() =>
             dispatch(setPage(nextPage))
           );
         }

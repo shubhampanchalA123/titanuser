@@ -2258,9 +2258,9 @@ label.form-label {
 }
 
 .teammeeting-list ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
   gap: 15px;
+  justify-content: space-around;
 }
 
 .teammeeting-card {
@@ -2269,12 +2269,14 @@ label.form-label {
   border-radius: 10px;
   padding: 20px;
   text-align: center;
+  min-width: 250px;
 }
 
-.teammeeting-image {
+.teammeeting-image img{
   width: 70px;
   height: 70px;
   margin: 0 auto;
+  border-radius: 50%;
 }
 
 .teammeeting-description {
@@ -3307,8 +3309,10 @@ a.expertlist-card {
   color: #fff;
 }
 
-.hdr-main .hdr-btn {
-  display: none;
+@media (max-width: 768px) {
+  .hdr-main .hdr-btn {
+    display: none;
+  }
 }
 
 .menu-sub-accordion .menu-link.active,
@@ -3585,6 +3589,7 @@ em.post-badge {
 }
 
 .post-title {
+  margin-top: 14px;
   font-size: 20px;
   font-weight: bold;
 }
@@ -6549,4 +6554,21 @@ label.radio-tab.active {
 .back-arrow-btn::before {
   content: '← ';
   font-size: 18px;
+}
+
+
+
+
+
+.work-video {
+  width: 100%;
+  height: 450px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.howitworks-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

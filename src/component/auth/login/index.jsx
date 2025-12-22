@@ -43,12 +43,14 @@ const Login = () => {
   };
 
   const handleGoogleSignIn = () => {
-    const googleUrl = `https://titan-node.codemeg.com/api/auth/google-signin?role=${selected}`;
+    const baseURL = import.meta.env.VITE_BASEURL;
+    const googleUrl = `${baseURL}auth/google-signin?role=${selected}`;
     window.location.href = googleUrl;
   };
 
   const handleLinkedInSignIn = () => {
-    const linkedInUrl = `https://titan-node.codemeg.com/api/auth/linkedin-signin?role=${selected}`;
+    const baseURL = import.meta.env.VITE_BASEURL;
+    const linkedInUrl = `${baseURL}auth/linkedin-signin?role=${selected}`;
     window.location.href = linkedInUrl;
   };
 
